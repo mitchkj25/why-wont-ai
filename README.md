@@ -15,17 +15,31 @@ URL: `https://mcp.whywontai.com/` (Streamable HTTP). Reference: https://whywonta
 
 | Tool | Key | What it does |
 |---|---|---|
-| `check_robots` | No key | Which of 17 search and AI crawlers a site's robots.txt allows, with the rule that decides each one. 30 checks a day without a key. |
+| `check_robots` | No key | Which of 18 search and AI crawlers a site's robots.txt allows, with the rule that decides each one. Limited checks a day without a key. |
 | `check_agent_listings` | No key | Whether a product can be listed in the MCP Registry, Claude Connectors Directory, ChatGPT apps, skills.sh and Manus, with blockers and next steps. |
 | `scan_site` | API key | Starts a full AI visibility scan of a site on your plan. |
-| `get_scan` | API key | Score, category scores, technical health, Domain Rating and top issues. |
+| `get_scan` | API key | Score, category scores, technical health, Domain Rating, rendering mode and top issues. |
 | `list_issues` | API key | Every issue from a scan, most severe first, with example URLs. |
 | `list_scans` | API key | Your recent scans. |
-| `get_internal_links` | API key | Internal link suggestions (paid plans). |
+| `get_site_report` | API key | The full report of a site as one Markdown file, including the AI prompt checks. |
+| `get_fix_files` | API key | llms.txt, robots.txt and a checklist of code changes for the newest scan (paid plans). |
+| `list_page_drafts`, `get_page_draft` | API key | Drafted articles and comparison pages, ready to add to the site (paid plans). |
+| `get_claim_sources` | API key | Each wrong claim AI makes about the product and the page that states it (paid plans). |
+| `get_profile_consistency` | API key | G2, Capterra, Product Hunt, LinkedIn and other profiles compared with the live site (paid plans). |
+| `extract_buyer_prompts` | API key | Buyer questions from a sales call, support tickets or a Reddit thread (paid plans). |
+| `keyword_gap` | API key | Buying searches that 1 to 5 competitors rank for and the site does not (paid plans). |
+| `get_buyer_searches`, `get_page_two`, `get_long_questions`, `get_brand_split` | API key | Search Console views: buying searches, page 2 queries, long questions, branded vs non-branded (paid plans). |
+| `get_index_status`, `get_lost_links`, `get_internal_links`, `get_bing_ai_citations` | API key | Index status, dead pages with links, internal link plan, Bing AI citations (paid plans). |
+| `get_docs_for_agents` | API key | What coding agents get from the product's docs (paid plans). |
+| `get_plan_pass_quote` | API key | Prices of prepaid plan passes. Takes no payment. |
+
+## Run a full AI search audit
+
+The `ai-search-audit` skill runs one audit with the tools above: crawler access, the site scan, what AI answers say, wrong facts and their sources, the keyword gap with the competition, and a ranked fix list. It applies fixes in your code on a branch only when you say yes. In Claude Code, after you install the plugin, ask: "run an AI search audit for example.com".
 
 ## Install as a plugin or extension
 
-The repo ships the four skills in `skills/` and the remote MCP server as one package.
+The repo ships the five skills in `skills/` and the remote MCP server as one package.
 
 - Claude Code: `/plugin marketplace add mitchkj25/why-wont-ai`, then `/plugin install whywontai@whywontai`
 - Gemini CLI: `gemini extensions install https://github.com/mitchkj25/why-wont-ai`

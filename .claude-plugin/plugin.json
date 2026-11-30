@@ -1,7 +1,7 @@
 {
   "name": "whywontai",
-  "version": "1.0.0",
-  "description": "See what GPTBot, ClaudeBot, PerplexityBot and other AI crawlers get from a website. Skills and a remote MCP server for robots.txt checks, AI visibility scans and agent directory listings.",
+  "version": "1.1.0",
+  "description": "See what AI crawlers get from a website and run a full AI search audit. Skills and a remote MCP server for robots.txt checks, AI visibility scans, wrong AI claims, keyword gaps and agent directory listings.",
   "author": {
     "name": "MVR Capital Holdings LLC",
     "url": "https://whywontai.com"
@@ -17,7 +17,9 @@
     "ai-crawlers",
     "robots-txt",
     "mcp",
-    "skills"
+    "skills",
+    "aeo-audit",
+    "ai-search-audit"
   ],
   "skills": [
     "./skills"
