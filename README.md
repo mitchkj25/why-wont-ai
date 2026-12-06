@@ -13,25 +13,41 @@ A free scan requests up to 10 of your pages as GPTBot, ClaudeBot, PerplexityBot 
 
 URL: `https://mcp.whywontai.com/` (Streamable HTTP). Reference: https://whywontai.com/mcp-server
 
-| Tool | Key | What it does |
-|---|---|---|
-| `check_robots` | No key | Which of 18 search and AI crawlers a site's robots.txt allows, with the rule that decides each one. Limited checks a day without a key. |
-| `check_agent_listings` | No key | Whether a product can be listed in the MCP Registry, Claude Connectors Directory, ChatGPT apps, skills.sh and Manus, with blockers and next steps. |
-| `scan_site` | API key | Starts a full AI visibility scan of a site on your plan. |
-| `get_scan` | API key | Score, category scores, technical health, Domain Rating, rendering mode and top issues. |
-| `list_issues` | API key | Every issue from a scan, most severe first, with example URLs. |
-| `list_scans` | API key | Your recent scans. |
-| `get_site_report` | API key | The full report of a site as one Markdown file, including the AI prompt checks. |
-| `get_fix_files` | API key | llms.txt, robots.txt and a checklist of code changes for the newest scan (paid plans). |
-| `list_page_drafts`, `get_page_draft` | API key | Drafted articles and comparison pages, ready to add to the site (paid plans). |
-| `get_claim_sources` | API key | Each wrong claim AI makes about the product and the page that states it (paid plans). |
-| `get_profile_consistency` | API key | G2, Capterra, Product Hunt, LinkedIn and other profiles compared with the live site (paid plans). |
-| `extract_buyer_prompts` | API key | Buyer questions from a sales call, support tickets or a Reddit thread (paid plans). |
-| `keyword_gap` | API key | Buying searches that 1 to 5 competitors rank for and the site does not (paid plans). |
-| `get_buyer_searches`, `get_page_two`, `get_long_questions`, `get_brand_split` | API key | Search Console views: buying searches, page 2 queries, long questions, branded vs non-branded (paid plans). |
-| `get_index_status`, `get_lost_links`, `get_internal_links`, `get_bing_ai_citations` | API key | Index status, dead pages with links, internal link plan, Bing AI citations (paid plans). |
-| `get_docs_for_agents` | API key | What coding agents get from the product's docs (paid plans). |
-| `get_plan_pass_quote` | API key | Prices of prepaid plan passes. Takes no payment. |
+56 tools in three tiers. A free account gets the scan and its report. Every other tool needs a paid plan (Starter, Pro or Agency) or the 3-day free trial. A free account that calls a paid tool gets an error with the upgrade link.
+
+### No account
+
+| Tool | What it does |
+|---|---|
+| `check_robots` | Which of 18 search and AI crawlers a site's robots.txt allows, with the rule that decides each one. Limited checks a day. |
+| `check_agent_listings` | Whether a product can be listed in the MCP Registry, Claude Connectors Directory, ChatGPT apps, skills.sh and Manus, with blockers and next steps. |
+
+### Free account
+
+| Tool | What it does |
+|---|---|
+| `scan_site` | Starts a full AI visibility scan of a site (3 scans a month on the free account). |
+| `get_scan` | Score, category scores, technical health, Domain Rating, rendering mode and top issues. |
+| `list_issues` | Every issue from a scan, most severe first. Fix steps for the top 5 fixes on the free account, all fixes on paid plans. |
+| `list_scans` | Your recent scans. |
+| `list_sites` | Your sites with the latest score. |
+| `get_site_profile` | What the product on a site is, its brand terms and competitors. |
+| `get_plan_pass_quote` | Prices of prepaid plan passes. Takes no payment. |
+
+### Paid plans and the 3-day trial
+
+| Area | Tools |
+|---|---|
+| Fixes and content | `get_site_report`, `get_fix_files`, `get_action_plan`, `list_page_drafts`, `get_page_draft`, `get_agent_handoff`, `get_autopilot_changes`, `check_pages`, `get_page_for_review` |
+| AI answers | `get_ai_visibility`, `compare_competitor`, `get_ai_search_queries`, `get_citation_gaps`, `get_claim_sources`, `get_chatgpt_insights`, `extract_buyer_prompts` |
+| Search data | `get_search_performance`, `get_google_ai_performance`, `get_bing_ai_citations`, `get_buyer_searches`, `get_brand_split`, `get_page_two`, `get_long_questions`, `get_search_opportunities`, `get_index_status`, `get_google_update_impact` |
+| Keywords and links | `keyword_gap`, `get_keyword_ideas`, `keyword_pattern`, `get_internal_links`, `get_lost_links` |
+| Community and video | `get_reddit_threads`, `find_reddit_threads`, `get_youtube_videos` |
+| Crawlers and agents | `get_cloudflare_bot_hits`, `analyze_crawler_log`, `get_agent_search`, `get_docs_for_agents` |
+| Local SEO | `run_local_check`, `get_local_grid`, `run_local_grid`, `local_scorecard`, `draft_profile_post`, `log_profile_change` |
+| Profiles | `save_site_profile`, `get_profile_consistency`, `save_citation_status` |
+
+Tools that take a site use its domain, for example `example.com`.
 
 ## Run a full AI search audit
 
