@@ -27,19 +27,23 @@ Why Won't AI (https://whywontai.com) shows what search and AI crawlers receive f
   1. OAuth: authorization code flow with PKCE (S256) and dynamic client registration. Scope `scans`. Discovery starts at `https://mcp.whywontai.com/.well-known/oauth-protected-resource`.
   2. API key: the person creates a key at https://whywontai.com/dashboard under MCP & API. Send it as `Authorization: Bearer wwai_...`.
   3. Anonymous key: `POST https://mcp.whywontai.com/agent/auth` with `{"identity_type": "anonymous", "agent_name": "<your agent name>"}`. Show the returned `claim_url` to the person. The key gets the `scans` scope after they sign in and approve.
-- A free account gives 3 scans a month. Paid plans give more.
+- A free account gives 3 scans a month and the free tools below. Every other tool needs a paid plan (Starter, Pro or Agency) or the 3-day free trial. A free account that calls a paid tool gets an error with the link https://whywontai.com/pricing. Tell the user that, do not retry.
 - Full auth steps: https://whywontai.com/auth.md
 
 ## Tools
 
-| Tool | Use | Credential |
+| Tool | Use | Plan |
 |---|---|---|
-| `check_robots` | Which of 17 search and AI crawlers the robots.txt allows, with the deciding rule. Add a path to check one page. | None |
-| `scan_site` | Starts a full scan. Returns a scan ID. | Yes |
-| `get_scan` | Status, score, category scores, technical health, Domain Rating and top issues. | Yes |
-| `list_issues` | Every issue from a completed scan, most severe first. | Yes |
-| `list_scans` | Recent scans with status and score. | Yes |
-| `get_internal_links` | The newest internal link plan: anchor text, source page, target page and the search query behind each anchor. Paid plans. | Yes |
+| `check_robots` | Which of 18 search and AI crawlers the robots.txt allows, with the deciding rule. Add a path to check one page. | No account |
+| `check_agent_listings` | Whether the product can be listed in AI agent directories. | No account |
+| `scan_site` | Starts a full scan. Returns a scan ID. | Free account |
+| `get_scan` | Status, score, category scores, technical health, Domain Rating and top issues. | Free account |
+| `list_issues` | Every issue from a completed scan, most severe first. Fix steps for the top 5 fixes on free accounts. | Free account |
+| `list_scans`, `list_sites`, `get_site_profile` | Recent scans, the user's sites, the product profile of a site. | Free account |
+| `get_site_report`, `get_fix_files`, `get_action_plan` | The full report, fix files and the ranked task list. | Paid |
+| `get_ai_visibility`, `compare_competitor`, `get_citation_gaps`, `get_ai_search_queries` | What AI answers say about the site and the competition. | Paid |
+| `get_search_performance`, `get_google_ai_performance`, `get_bing_ai_citations` | Search Console, Bing and GA4 numbers, and AI Overviews and Copilot data. | Paid |
+| All other tools | Keywords, links, Reddit, YouTube, local SEO, crawler logs, drafts. The full list is in the MCP server's tools/list. | Paid |
 
 ## Steps: crawler access check
 
