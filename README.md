@@ -13,7 +13,7 @@ A free scan requests up to 10 of your pages as GPTBot, ClaudeBot, PerplexityBot 
 
 URL: `https://mcp.whywontai.com/` (Streamable HTTP). Reference: https://whywontai.com/mcp-server
 
-56 tools in three tiers. A free account gets the scan and its report. Every other tool needs a paid plan (Starter, Pro or Agency) or the 3-day free trial. A free account that calls a paid tool gets an error with the upgrade link.
+60 tools in three tiers. A free account gets the scan and its report. Every other tool needs a paid plan (Starter, Pro or Agency). A free account that calls a paid tool gets an error with the upgrade link.
 
 ### No account
 
@@ -28,21 +28,21 @@ URL: `https://mcp.whywontai.com/` (Streamable HTTP). Reference: https://whywonta
 |---|---|
 | `scan_site` | Starts a full AI visibility scan of a site (3 scans a month on the free account). |
 | `get_scan` | Score, category scores, technical health, Domain Rating, rendering mode and top issues. |
-| `list_issues` | Every issue from a scan, most severe first. Fix steps for the top 5 fixes on the free account, all fixes on paid plans. |
+| `list_issues` | Every issue from a scan, most severe first. Fix steps for fixes #1 to #3 on the free account, all fixes on paid plans. |
 | `list_scans` | Your recent scans. |
 | `list_sites` | Your sites with the latest score. |
 | `get_site_profile` | What the product on a site is, its brand terms and competitors. |
 | `get_plan_pass_quote` | Prices of prepaid plan passes. Takes no payment. |
 
-### Paid plans and the 3-day trial
+### Paid plans
 
 | Area | Tools |
 |---|---|
 | Fixes and content | `get_site_report`, `get_fix_files`, `get_action_plan`, `list_page_drafts`, `get_page_draft`, `get_agent_handoff`, `get_autopilot_changes`, `check_pages`, `get_page_for_review` |
-| AI answers | `get_ai_visibility`, `compare_competitor`, `get_ai_search_queries`, `get_citation_gaps`, `get_claim_sources`, `get_chatgpt_insights`, `extract_buyer_prompts` |
-| Search data | `get_search_performance`, `get_google_ai_performance`, `get_bing_ai_citations`, `get_buyer_searches`, `get_brand_split`, `get_page_two`, `get_long_questions`, `get_search_opportunities`, `get_index_status`, `get_google_update_impact` |
+| AI answers | `get_ai_visibility`, `compare_competitor`, `get_ai_search_queries`, `get_citation_gaps`, `get_claim_sources`, `get_chatgpt_insights`, `get_entity_associations`, `extract_buyer_prompts` |
+| Search data | `get_search_performance`, `get_google_ai_performance`, `get_bing_ai_citations`, `get_bing_opportunities`, `get_clarity_ai`, `get_buyer_searches`, `get_brand_split`, `get_page_two`, `get_long_questions`, `get_search_opportunities`, `get_index_status`, `get_google_update_impact` |
 | Keywords and links | `keyword_gap`, `get_keyword_ideas`, `keyword_pattern`, `get_internal_links`, `get_lost_links` |
-| Community and video | `get_reddit_threads`, `find_reddit_threads`, `get_youtube_videos` |
+| Community and video | `get_reddit_threads`, `find_reddit_threads`, `get_facebook_answers`, `get_youtube_videos` |
 | Crawlers and agents | `get_cloudflare_bot_hits`, `analyze_crawler_log`, `get_agent_search`, `get_docs_for_agents` |
 | Local SEO | `run_local_check`, `get_local_grid`, `run_local_grid`, `local_scorecard`, `draft_profile_post`, `log_profile_change` |
 | Profiles | `save_site_profile`, `get_profile_consistency`, `save_citation_status` |
