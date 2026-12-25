@@ -71,7 +71,7 @@ Write the report in this order. Plain words, short tables.
 ## Step 8: Apply fixes (with the user's yes)
 
 1. Call `get_fix_files` for llms.txt, robots.txt and the checklist of code changes. Show the files first.
-2. Call `list_page_drafts` and `get_page_draft` for drafted pages (articles, comparison pages). Facts marked `[confirm: ...]` need the owner's answer before the page goes live.
+2. Call `list_page_drafts` and `get_page_draft` for drafted pages (articles, comparison pages). Facts marked `[confirm: ...]` need the owner's answer before the page goes live. Look in `get_site_profile` first: a fact that the owner gave before is there. When the owner gives a new one, offer to save it with `save_site_profile`, and save it only after a yes.
 3. Make the changes on a new branch in the user's project. Do not merge, publish or deploy.
 4. After the changes ship, run Step 3 again and compare the score with the old scan.
 

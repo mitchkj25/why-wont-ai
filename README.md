@@ -37,8 +37,8 @@ These work without a sign-in at `https://mcp.whywontai.com/`, the same server.
 | `get_scan` | Score, category scores, technical health, Domain Rating, rendering mode, top issues and what an AI engine answers to 3 buyer questions. With no scan ID it shows your newest scan. |
 | `list_issues` | Every issue from a scan, most severe first. Fix steps for fixes #1 to #3 on the free account, all fixes on paid plans. |
 | `list_scans` | Your recent scans. |
-| `list_sites` | Your sites with the latest score. |
-| `get_site_profile` | What the product on a site is, its brand terms and competitors. |
+| `list_sites` | Your sites with the latest score, and what your account has left this month. |
+| `get_site_profile` | What the product on a site is, its brand terms and competitors, and the facts that you gave about the business (prices, places, guarantees). |
 | `get_win_brief` | One buyer question that AI answers without your site: who AI names there, which pages it reads, and the page that can win the question. The free account gets the short version from the 3 AI answers of its scan. A paid plan gets all the facts for the page. |
 | `get_plan_pass_quote` | Prices of prepaid plan passes. Takes no payment. |
 
@@ -46,7 +46,7 @@ These work without a sign-in at `https://mcp.whywontai.com/`, the same server.
 
 | Area | Tools |
 |---|---|
-| Page of the week | `get_weekly_pages`: one finished page a week for a buyer question that AI answers without your site. `confirm_action` approves it, and `get_page_draft` gives the steps to add it to your project. For earlier pages it shows the AI answers before and since. |
+| Page of the week | `get_weekly_pages`: one finished page a week for a buyer question that AI answers without your site. `confirm_action` approves it, and `get_page_draft` gives the steps to add it to your project. To change a part of it, `propose_page_draft` takes only the changes. For earlier pages it shows the AI answers before and since. |
 | Today and sites | `get_today`, `get_portfolio`, `get_action_plan`, `get_site_report` |
 | Fixes and content | `get_fix_files`, `list_scan_pages`, `list_page_drafts`, `get_page_draft`, `get_agent_handoff`, `get_autopilot_changes`, `get_autopilot_status`, `check_pages`, `get_page_for_review`, `get_seo_tests` |
 | AI answers | `get_ai_visibility`, `compare_competitor`, `get_ai_search_queries`, `get_citation_gaps`, `get_claim_sources`, `get_chatgpt_insights`, `get_entity_associations`, `get_win_reasons`, `get_topic_fanout`, `get_competitor_tags`, `get_brand_autocomplete`, `extract_buyer_prompts` |
@@ -55,7 +55,7 @@ These work without a sign-in at `https://mcp.whywontai.com/`, the same server.
 | Community and video | `get_reddit_threads`, `find_reddit_threads`, `get_facebook_answers`, `get_youtube_videos` |
 | Crawlers and agents | `get_cloudflare_bot_hits`, `analyze_crawler_log`, `get_agent_search`, `get_docs_for_agents` |
 | Local SEO | `run_local_check`, `get_local_grid`, `run_local_grid`, `local_scorecard`, `draft_profile_post`, `log_profile_change` |
-| Profiles and listings | `save_site_profile`, `get_profile_consistency`, `get_directory_listings`, `save_citation_status` |
+| Profiles and listings | `save_site_profile` (it also saves or removes a fact about the business, after you say yes), `get_profile_consistency`, `get_directory_listings`, `save_citation_status` |
 | Leads and outreach | `get_saved_leads`, `save_lead_answers`, `get_contacts`, `get_campaigns`, `get_outreach_today`, `get_buying_signals`, `run_buying_signals` |
 | Changes, after you say yes | `propose_fix_pr`, `propose_page_draft`, `propose_redirects`, `propose_prompt_check`, `propose_prompt_import`, `propose_competitor`, `propose_topic_fanout`, `propose_lead_search`, `propose_campaign`, `propose_contact_change`, `propose_ai_column`, `confirm_action` |
 
