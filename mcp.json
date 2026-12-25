@@ -3,7 +3,7 @@
   "mcpServers": {
     "whywontai": {
       "type": "streamable-http",
-      "url": "https://mcp.whywontai.com/"
+      "url": "https://mcp.whywontai.com/signin"
     }
   }
 }

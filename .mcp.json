@@ -2,7 +2,7 @@
   "mcpServers": {
     "whywontai": {
       "type": "http",
-      "url": "https://mcp.whywontai.com/"
+      "url": "https://mcp.whywontai.com/signin"
     }
   }
 }

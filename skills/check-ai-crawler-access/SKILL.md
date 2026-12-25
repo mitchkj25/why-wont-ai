@@ -5,12 +5,12 @@ description: Check which search and AI crawlers (GPTBot, ClaudeBot, PerplexityBo
 
 # Check AI crawler access
 
-Use the Why Won't AI MCP server to read a site's robots.txt the way 17 search and AI crawlers do.
+Use the Why Won't AI MCP server to read a site's robots.txt the way 18 search and AI crawlers do.
 
 ## Connect
 
 - MCP endpoint: `https://mcp.whywontai.com/` (Streamable HTTP, stateless, JSON responses)
-- No API key is needed for `check_robots`. Without a key it is limited to 30 calls a day per IP address.
+- No account is needed for `check_robots`. Without an account it is limited to 30 calls a day per IP address.
 
 ## Steps
 

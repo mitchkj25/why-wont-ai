@@ -9,8 +9,8 @@ The scan requests each page as Googlebot, Bingbot, GPTBot, ClaudeBot, Perplexity
 
 ## Connect
 
-- MCP endpoint: `https://mcp.whywontai.com/` (Streamable HTTP)
-- Send an API key as `Authorization: Bearer wwai_...`. The user creates the key in their whywontai.com dashboard under MCP & API. A free account works. Scans use the limits of the account's plan.
+- MCP endpoint: `https://mcp.whywontai.com/signin` (Streamable HTTP). The app opens a sign-in page (OAuth). A free whywontai.com account works. Scans use the limits of the account's plan.
+- An app with no sign-in page uses `https://mcp.whywontai.com/` and sends an API key as `Authorization: Bearer wwai_...`. The user creates the key in their whywontai.com dashboard under Agent setup.
 
 ## Steps
 
@@ -19,9 +19,9 @@ The scan requests each page as Googlebot, Bingbot, GPTBot, ClaudeBot, Perplexity
 3. Call `list_issues` to get every issue, most severe first. Filter by severity or category if the user asks.
 4. Report the score, the most severe issues and the example URLs. Credit the Domain Rating as "Domain Rating by Ahrefs".
 
-## Without a key
+## Without an account
 
-Only `check_robots` works without a key. A person can run a free scan at https://whywontai.com/ with no account.
+Only `check_robots` and `check_agent_listings` work without an account, at `https://mcp.whywontai.com/`. A person can run a free scan at https://whywontai.com/ with no account.
 
 ## Limits
 
