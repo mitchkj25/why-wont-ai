@@ -42,6 +42,7 @@ Why Won't AI (https://whywontai.com) shows what search and AI crawlers receive f
 | `get_scan` | Status, score, category scores, technical health, Domain Rating, top issues and 3 AI answers. No scan ID: the newest scan. | Free account |
 | `list_issues` | Every issue from a completed scan, most severe first. Fix steps for fixes #1 to #3 on free accounts. | Free account |
 | `list_scans`, `list_sites`, `get_site_profile` | Recent scans, the user's sites, the product profile of a site. | Free account |
+| `get_win_brief` | One buyer question that AI answers without the site: who it names, which pages it reads and the page that can win the question. With `question` it works on that one. | Free account (short version), Paid (all the facts) |
 | `get_site_report`, `get_fix_files`, `get_action_plan` | The full report, fix files and the ranked task list. | Paid |
 | `get_ai_visibility`, `compare_competitor`, `get_citation_gaps`, `get_ai_search_queries` | What AI answers say about the site and the competition. | Paid |
 | `get_search_performance`, `get_google_ai_performance`, `get_bing_ai_citations` | Search Console, Bing and GA4 numbers, and AI Overviews and Copilot data. | Paid |
@@ -61,10 +62,17 @@ Why Won't AI (https://whywontai.com) shows what search and AI crawlers receive f
 2. If there is no scan of that site, call `scan_site` with the site URL and keep the scan ID.
 3. Call `get_scan` with the scan ID and `wait_seconds` (up to 25). Call it again until the status is `complete`. A scan takes 1 to 5 minutes.
 4. Call `list_issues`. Filter by severity or category if the user asks.
-5. Report the score, the six category scores, the AI answers, the most severe issues and their example URLs.
+5. Report the AI answers first, then the score, the six category scores, the most severe issues and their example URLs.
 6. When you show a Domain Rating, credit it as "Domain Rating by Ahrefs".
 
 The scan requests each page as Googlebot, Bingbot, GPTBot, ClaudeBot, PerplexityBot and CCBot. It compares each response with a rendered browser view. The six categories are Crawl & render, Indexable body copy, Intent match, Internal linking, Demand capture and AI citability.
+
+## Steps: get the site named by AI
+
+1. Call `get_win_brief` with the domain. Tell the user the question, how many AI answers name the site, who AI names there, and why.
+2. On a paid plan, write or improve the page that the brief names. Follow its page rules. Use only facts from the brief or from the user. Mark a fact that only the user knows as `[confirm: ...]`.
+3. Show the page. After the user says yes, save it with `propose_page_draft` and `confirm_action`, or add it to their project.
+4. Call `get_win_brief` for the same question again after 2 to 4 weeks. It shows how many answers name the site then.
 
 ## Without MCP
 

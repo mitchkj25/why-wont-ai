@@ -41,7 +41,8 @@ Call `check_agent_listings` with the site only when the product has an API, an M
 
 1. Call `get_site_report` with the domain. Read the AI prompt checks section: for each buyer question, which engines name the site, which name the competition, and which pages they cite.
 2. Count: answers that name the site, answers that recommend it, and the brands named instead. Split by question type (best X, alternatives, X vs Y, pricing).
-3. If the user has a sales call, support tickets or a Reddit thread, call `extract_buyer_prompts` to get the questions in the buyer's own words. Show the list and let the user add them to tracking in the dashboard.
+3. Call `get_win_brief`. Report the one question to win first: who AI names there, which pages it reads, and the page to write or improve. A free account gets the short version, from the 3 AI answers of its scan.
+4. If the user has a sales call, support tickets or a Reddit thread, call `extract_buyer_prompts` to get the questions in the buyer's own words. Show the list and let the user add them to tracking in the dashboard.
 
 ## Step 5: Wrong facts (paid plans)
 
