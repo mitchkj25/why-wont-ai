@@ -5,7 +5,7 @@ description: Check which search and AI crawlers (GPTBot, ClaudeBot, PerplexityBo
 
 # Check AI crawler access
 
-Use the Why Won't AI MCP server to read a site's robots.txt the way 18 search and AI crawlers do.
+Use the Why Won't AI MCP server to read a site's robots.txt the way 30 search and AI crawlers do.
 
 ## Connect
 
