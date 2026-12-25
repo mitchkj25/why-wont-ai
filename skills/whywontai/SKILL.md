@@ -36,13 +36,15 @@ Why Won't AI (https://whywontai.com) shows what search and AI crawlers receive f
 
 | Tool | Use | Plan |
 |---|---|---|
-| `check_robots` | Which of 18 search and AI crawlers the robots.txt allows, with the deciding rule. Add a path to check one page. | No account |
+| `check_robots` | Which of 30 search and AI crawlers the robots.txt allows, with the deciding rule. Add a path to check one page. | No account |
+| `compare_crawler_view` | One public page as 8 crawlers get it, next to a real browser: who is blocked and which text only the browser shows. | No account |
 | `check_agent_listings` | Whether the product can be listed in AI agent directories. | No account |
 | `scan_site` | Starts a full scan. Returns a scan ID. | Free account |
 | `get_scan` | Status, score, category scores, technical health, Domain Rating, top issues and 3 AI answers. No scan ID: the newest scan. | Free account |
 | `list_issues` | Every issue from a completed scan, most severe first. Fix steps for fixes #1 to #3 on free accounts. | Free account |
 | `list_scans`, `list_sites`, `get_site_profile` | Recent scans, the user's sites, the product profile of a site. | Free account |
 | `get_win_brief` | One buyer question that AI answers without the site: who it names, which pages it reads and the page that can win the question. With `question` it works on that one. | Free account (short version), Paid (all the facts) |
+| `get_weekly_pages` | The finished page of this week for a buyer question that AI answers without the site, the facts that only the user knows, and its `action_id`. For earlier pages: the AI answers before and since. | Paid |
 | `get_site_report`, `get_fix_files`, `get_action_plan` | The full report, fix files and the ranked task list. | Paid |
 | `get_ai_visibility`, `compare_competitor`, `get_citation_gaps`, `get_ai_search_queries` | What AI answers say about the site and the competition. | Paid |
 | `get_search_performance`, `get_google_ai_performance`, `get_bing_ai_citations` | Search Console, Bing and GA4 numbers, and AI Overviews and Copilot data. | Paid |
@@ -69,10 +71,11 @@ The scan requests each page as Googlebot, Bingbot, GPTBot, ClaudeBot, Perplexity
 
 ## Steps: get the site named by AI
 
-1. Call `get_win_brief` with the domain. Tell the user the question, how many AI answers name the site, who AI names there, and why.
-2. On a paid plan, write or improve the page that the brief names. Follow its page rules. Use only facts from the brief or from the user. Mark a fact that only the user knows as `[confirm: ...]`.
-3. Show the page. After the user says yes, save it with `propose_page_draft` and `confirm_action`, or add it to their project.
-4. Call `get_win_brief` for the same question again after 2 to 4 weeks. It shows how many answers name the site then.
+1. On a paid plan, call `get_weekly_pages` first. When a page waits, show the question, the numbers and the page. Ask the user for each open fact. With their answers, send the corrected page with `propose_page_draft` and its `win_page_id`. When they say yes, call `confirm_action`, then `get_page_draft` to add the page to their project.
+2. Call `get_win_brief` with the domain. Tell the user the question, how many AI answers name the site, who AI names there, and why.
+3. On a paid plan, write or improve the page that the brief names. Follow its page rules. Use only facts from the brief or from the user. Mark a fact that only the user knows as `[confirm: ...]`.
+4. Show the page. After the user says yes, save it with `propose_page_draft` and `confirm_action`, or add it to their project.
+5. Call `get_win_brief` for the same question again after 2 to 4 weeks. It shows how many answers name the site then.
 
 ## Without MCP
 

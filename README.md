@@ -13,7 +13,7 @@ A free scan requests up to 10 of your pages as GPTBot, ClaudeBot, PerplexityBot 
 
 URL: `https://mcp.whywontai.com/signin` (Streamable HTTP). The app opens a sign-in page, and a free account works. You need no API key. Reference: https://whywontai.com/mcp-server
 
-98 tools in three tiers. A free account gets the scan and its report. Every other tool needs a paid plan (Starter, Pro or Agency). The limits are the ones of your account, the same as on the website. When a number is used, the tool names the plan that has more.
+100 tools in three tiers. A free account gets the scan and its report. Every other tool needs a paid plan (Starter, Pro or Agency). The limits are the ones of your account, the same as on the website. When a number is used, the tool names the plan that has more.
 
 ### No account
 
@@ -21,7 +21,8 @@ These work without a sign-in at `https://mcp.whywontai.com/`, the same server.
 
 | Tool | What it does |
 |---|---|
-| `check_robots` | Which of 18 search and AI crawlers a site's robots.txt allows, with the rule that decides each one. Limited checks a day. |
+| `check_robots` | Which of 30 search and AI crawlers a site's robots.txt allows, with the rule that decides each one. Limited checks a day. |
+| `compare_crawler_view` | One page as 8 crawlers get it, next to a real browser: who is blocked, how much of the text each one gets, and the text that only a browser shows. Limited checks a day. |
 | `check_agent_listings` | Whether a product can be listed in the MCP Registry, Claude Connectors Directory, ChatGPT apps, skills.sh and Manus, with blockers and next steps. |
 | `list_all_tools`, `run_read_tool`, `run_change_tool` | Find and run a tool that was added after you connected. The tool that runs keeps its own plan and limit. |
 
@@ -42,6 +43,7 @@ These work without a sign-in at `https://mcp.whywontai.com/`, the same server.
 
 | Area | Tools |
 |---|---|
+| Page of the week | `get_weekly_pages`: one finished page a week for a buyer question that AI answers without your site. `confirm_action` approves it, and `get_page_draft` gives the steps to add it to your project. For earlier pages it shows the AI answers before and since. |
 | Today and sites | `get_today`, `get_portfolio`, `get_action_plan`, `get_site_report` |
 | Fixes and content | `get_fix_files`, `list_scan_pages`, `list_page_drafts`, `get_page_draft`, `get_agent_handoff`, `get_autopilot_changes`, `get_autopilot_status`, `check_pages`, `get_page_for_review`, `get_seo_tests` |
 | AI answers | `get_ai_visibility`, `compare_competitor`, `get_ai_search_queries`, `get_citation_gaps`, `get_claim_sources`, `get_chatgpt_insights`, `get_entity_associations`, `get_win_reasons`, `get_topic_fanout`, `get_competitor_tags`, `get_brand_autocomplete`, `extract_buyer_prompts` |
