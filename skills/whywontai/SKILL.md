@@ -9,25 +9,27 @@ Why Won't AI (https://whywontai.com) shows what search and AI crawlers receive f
 
 ## Connect
 
-- MCP endpoint: `https://mcp.whywontai.com/` (Streamable HTTP, stateless, JSON responses). The same server is also at `https://whywontai.com/mcp`.
+- MCP endpoint: `https://mcp.whywontai.com/signin` (Streamable HTTP, stateless, JSON responses). The app opens a sign-in page, so no API key is needed. `https://mcp.whywontai.com/` and `https://whywontai.com/mcp` are the same server, and answer the quick checks with no account.
 - Claude Code:
 
   ```bash
-  claude mcp add --transport http whywontai https://mcp.whywontai.com/ \
-    --header "Authorization: Bearer YOUR_API_KEY"
+  claude mcp add --transport http whywontai https://mcp.whywontai.com/signin
   ```
 
-- Cursor or VS Code: add a server with `"url": "https://mcp.whywontai.com/"` to `mcp.json`.
-- Leave out the header to use `check_robots` only.
+  Then type `/mcp`, select whywontai and sign in.
+
+- Cursor or VS Code: add a server with `"url": "https://mcp.whywontai.com/signin"` to `mcp.json`, then sign in when the editor asks.
+- Codex: `codex mcp add whywontai --url https://mcp.whywontai.com/signin`.
 
 ## Auth
 
 - `check_robots` needs no credential. The limit is 30 calls a day for each IP address.
 - The other tools need a credential that a person approved. Use one of these:
   1. OAuth: authorization code flow with PKCE (S256) and dynamic client registration. Scope `scans`. Discovery starts at `https://mcp.whywontai.com/.well-known/oauth-protected-resource`.
-  2. API key: the person creates a key at https://whywontai.com/dashboard under MCP & API. Send it as `Authorization: Bearer wwai_...`.
+  2. API key: the person creates a key at https://whywontai.com/dashboard under Agent setup. Send it as `Authorization: Bearer wwai_...`.
   3. Anonymous key: `POST https://mcp.whywontai.com/agent/auth` with `{"identity_type": "anonymous", "agent_name": "<your agent name>"}`. Show the returned `claim_url` to the person. The key gets the `scans` scope after they sign in and approve.
 - A free account gives 3 scans a month and the free tools below. Every other tool needs a paid plan (Starter, Pro or Agency). A free account that calls a paid tool gets an error with the link https://whywontai.com/pricing. Tell the user that, do not retry.
+- Every limit is the one of the account, the same as on the website. When a number is used, the answer names the plan that has more, with its price and one link. Show that to the user one time and do not call the tool again.
 - Full auth steps: https://whywontai.com/auth.md
 
 ## Tools
@@ -45,7 +47,7 @@ Why Won't AI (https://whywontai.com) shows what search and AI crawlers receive f
 | `get_search_performance`, `get_google_ai_performance`, `get_bing_ai_citations` | Search Console, Bing and GA4 numbers, and AI Overviews and Copilot data. | Paid |
 | `get_bing_opportunities`, `get_clarity_ai`, `get_entity_associations` | AI answers that cite other sites and not this one, AI referral sessions from Microsoft Clarity, and what AI ties to each brand. | Paid |
 | `get_facebook_answers` | Facebook Answers pages that Google shows for the site's topics, with a brief for one public post per topic. | Paid |
-| All other tools | Keywords, links, Reddit, YouTube, local SEO, crawler logs, drafts. The full list is in the MCP server's tools/list. | Paid |
+| All other tools | Keywords, links, Reddit, YouTube, local SEO, crawler logs, drafts, leads, contacts, campaigns, topic fan-out, and the `propose_` tools that prepare a change. The full list is in the MCP server's tools/list. | Paid |
 
 ## Steps: crawler access check
 

@@ -10,7 +10,7 @@ AI assistants find products through their own directories, not only through web 
 ## Connect
 
 - MCP endpoint: `https://mcp.whywontai.com/` (Streamable HTTP)
-- No API key is needed for `check_agent_listings`. Without a key it has a daily limit per IP address.
+- No account is needed for `check_agent_listings`. Without an account it has a daily limit per IP address.
 
 ## Steps
 
