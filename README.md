@@ -30,7 +30,7 @@ These work without a sign-in at `https://mcp.whywontai.com/`, the same server.
 | Tool | What it does |
 |---|---|
 | `scan_site` | Starts a full AI visibility scan of a site (3 scans a month on the free account). |
-| `get_scan` | Score, category scores, technical health, Domain Rating, rendering mode and top issues. |
+| `get_scan` | Score, category scores, technical health, Domain Rating, rendering mode, top issues and what an AI engine answers to 3 buyer questions. With no scan ID it shows your newest scan. |
 | `list_issues` | Every issue from a scan, most severe first. Fix steps for fixes #1 to #3 on the free account, all fixes on paid plans. |
 | `list_scans` | Your recent scans. |
 | `list_sites` | Your sites with the latest score. |
