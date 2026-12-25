@@ -14,10 +14,11 @@ The scan requests each page as Googlebot, Bingbot, GPTBot, ClaudeBot, Perplexity
 
 ## Steps
 
-1. Call `scan_site` with the site URL. Keep the returned scan ID.
-2. Call `get_scan` with the scan ID. Set `wait_seconds` (up to 25) and call again until the status is complete.
-3. Call `list_issues` to get every issue, most severe first. Filter by severity or category if the user asks.
-4. Report the score, the most severe issues and the example URLs. Credit the Domain Rating as "Domain Rating by Ahrefs".
+1. Call `get_scan` with no scan ID. The first scan can start when the user approves the app. If it shows a scan of the site that the user wants, keep its scan ID and go to step 3.
+2. If there is no scan of that site, call `scan_site` with the site URL and keep the scan ID.
+3. Call `get_scan` with the scan ID. Set `wait_seconds` (up to 25) and call again until the status is complete.
+4. Call `list_issues` to get every issue, most severe first. Filter by severity or category if the user asks.
+5. Report the score, the AI answers, the most severe issues and the example URLs. Credit the Domain Rating as "Domain Rating by Ahrefs".
 
 ## Without an account
 

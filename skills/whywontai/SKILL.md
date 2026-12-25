@@ -39,7 +39,7 @@ Why Won't AI (https://whywontai.com) shows what search and AI crawlers receive f
 | `check_robots` | Which of 18 search and AI crawlers the robots.txt allows, with the deciding rule. Add a path to check one page. | No account |
 | `check_agent_listings` | Whether the product can be listed in AI agent directories. | No account |
 | `scan_site` | Starts a full scan. Returns a scan ID. | Free account |
-| `get_scan` | Status, score, category scores, technical health, Domain Rating and top issues. | Free account |
+| `get_scan` | Status, score, category scores, technical health, Domain Rating, top issues and 3 AI answers. No scan ID: the newest scan. | Free account |
 | `list_issues` | Every issue from a completed scan, most severe first. Fix steps for fixes #1 to #3 on free accounts. | Free account |
 | `list_scans`, `list_sites`, `get_site_profile` | Recent scans, the user's sites, the product profile of a site. | Free account |
 | `get_site_report`, `get_fix_files`, `get_action_plan` | The full report, fix files and the ranked task list. | Paid |
@@ -57,11 +57,12 @@ Why Won't AI (https://whywontai.com) shows what search and AI crawlers receive f
 
 ## Steps: full scan
 
-1. Call `scan_site` with the site URL. Keep the scan ID.
-2. Call `get_scan` with the scan ID and `wait_seconds` (up to 25). Call it again until the status is `complete`. A scan takes 1 to 5 minutes.
-3. Call `list_issues`. Filter by severity or category if the user asks.
-4. Report the score, the six category scores, the most severe issues and their example URLs.
-5. When you show a Domain Rating, credit it as "Domain Rating by Ahrefs".
+1. Call `get_scan` with no scan ID. The first scan can start when the user approves the app. If it shows a scan of the site that the user wants, keep its scan ID and go to step 3.
+2. If there is no scan of that site, call `scan_site` with the site URL and keep the scan ID.
+3. Call `get_scan` with the scan ID and `wait_seconds` (up to 25). Call it again until the status is `complete`. A scan takes 1 to 5 minutes.
+4. Call `list_issues`. Filter by severity or category if the user asks.
+5. Report the score, the six category scores, the AI answers, the most severe issues and their example URLs.
+6. When you show a Domain Rating, credit it as "Domain Rating by Ahrefs".
 
 The scan requests each page as Googlebot, Bingbot, GPTBot, ClaudeBot, PerplexityBot and CCBot. It compares each response with a rendered browser view. The six categories are Crawl & render, Indexable body copy, Intent match, Internal linking, Demand capture and AI citability.
 
