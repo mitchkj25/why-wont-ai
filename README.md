@@ -5,7 +5,10 @@
 A free scan requests up to 10 of your pages as GPTBot, ClaudeBot, PerplexityBot and CCBot, each one separately. It scores six SEO, AEO and GEO categories: crawl and render, indexable body copy, intent match, internal linking, demand capture and AI citability. You see the score and the top 3 issues without an account. A free account gives the full report.
 
 - Free scan: https://whywontai.com/
-- Free AI crawler robots.txt checker (18 crawlers): https://whywontai.com/ai-crawler-robots-txt-checker
+- Free robots.txt tester (30 search and AI crawlers): https://whywontai.com/ai-crawler-robots-txt-checker
+- Free comparison of a browser and 8 AI and search crawlers: https://whywontai.com/what-gptbot-sees
+- Free Googlebot simulator: https://whywontai.com/googlebot-simulator
+- Free llms.txt validator (version 2.1): https://whywontai.com/llms-txt-validator
 - Guides: https://whywontai.com/guides
 - Pricing: https://whywontai.com/pricing
 

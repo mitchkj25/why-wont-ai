@@ -17,13 +17,14 @@ This skill runs one audit of a website with the Why Won't AI MCP server (`https:
 ## Step 0: Connect
 
 1. Check that the `whywontai` MCP server is connected (`/mcp` in Claude Code).
-2. `check_robots` and `check_agent_listings` work with no account. The other tools need the user's approval: a sign-in (add `https://mcp.whywontai.com/signin`, then `/mcp` in Claude Code), or an API key from https://whywontai.com/dashboard (Agent setup), sent as `Authorization: Bearer wwai_...`.
+2. `check_robots`, `compare_crawler_view` and `check_agent_listings` work with no account. The other tools need the user's approval: a sign-in (add `https://mcp.whywontai.com/signin`, then `/mcp` in Claude Code), or an API key from https://whywontai.com/dashboard (Agent setup), sent as `Authorization: Bearer wwai_...`.
 3. If the user does not sign in, run Step 1 and Step 2 only, then tell the user that the free scan at https://whywontai.com/ shows the score, the top issues and one AI accuracy check with no account.
 
 ## Step 1: Crawler access (no key)
 
 1. Call `check_robots` with the site. Add a `path` for the pricing page and one product page.
 2. List each crawler that is blocked and the robots.txt line that blocks it. Separate search crawlers (OAI-SearchBot, Claude-SearchBot, PerplexityBot, Googlebot, Bingbot) from training crawlers (GPTBot, ClaudeBot, Google-Extended, CCBot). A blocked search crawler is the first fix.
+3. Call `compare_crawler_view` with the home page and the pricing page. It shows what each crawler gets next to what a browser shows. Report the text that is missing.
 
 ## Step 2: Agent directories (no key)
 
