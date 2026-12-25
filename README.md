@@ -13,7 +13,7 @@ A free scan requests up to 10 of your pages as GPTBot, ClaudeBot, PerplexityBot 
 
 URL: `https://mcp.whywontai.com/signin` (Streamable HTTP). The app opens a sign-in page, and a free account works. You need no API key. Reference: https://whywontai.com/mcp-server
 
-97 tools in three tiers. A free account gets the scan and its report. Every other tool needs a paid plan (Starter, Pro or Agency). The limits are the ones of your account, the same as on the website. When a number is used, the tool names the plan that has more.
+98 tools in three tiers. A free account gets the scan and its report. Every other tool needs a paid plan (Starter, Pro or Agency). The limits are the ones of your account, the same as on the website. When a number is used, the tool names the plan that has more.
 
 ### No account
 
@@ -35,6 +35,7 @@ These work without a sign-in at `https://mcp.whywontai.com/`, the same server.
 | `list_scans` | Your recent scans. |
 | `list_sites` | Your sites with the latest score. |
 | `get_site_profile` | What the product on a site is, its brand terms and competitors. |
+| `get_win_brief` | One buyer question that AI answers without your site: who AI names there, which pages it reads, and the page that can win the question. The free account gets the short version from the 3 AI answers of its scan. A paid plan gets all the facts for the page. |
 | `get_plan_pass_quote` | Prices of prepaid plan passes. Takes no payment. |
 
 ### Paid plans

@@ -18,7 +18,8 @@ The scan requests each page as Googlebot, Bingbot, GPTBot, ClaudeBot, Perplexity
 2. If there is no scan of that site, call `scan_site` with the site URL and keep the scan ID.
 3. Call `get_scan` with the scan ID. Set `wait_seconds` (up to 25) and call again until the status is complete.
 4. Call `list_issues` to get every issue, most severe first. Filter by severity or category if the user asks.
-5. Report the score, the AI answers, the most severe issues and the example URLs. Credit the Domain Rating as "Domain Rating by Ahrefs".
+5. Call `get_win_brief`. It names one buyer question that AI answers without the site, who AI names there, which pages it reads and the page that wins the question.
+6. Report the AI answers first, then that question and its page, then the score, the most severe issues and the example URLs. Credit the Domain Rating as "Domain Rating by Ahrefs".
 
 ## Without an account
 
