@@ -36,12 +36,13 @@ These work without a sign-in at `https://mcp.whywontai.com/`, the same server.
 | Tool | What it does |
 |---|---|
 | `scan_site` | Starts a full AI visibility scan of a site (3 scans a month on the free account). |
-| `get_scan` | Score, category scores, technical health, Domain Rating, rendering mode, top issues and what an AI engine answers to 3 buyer questions. With no scan ID it shows your newest scan. |
+| `get_scan` | Score, category scores, technical health, Domain Rating, rendering mode, top issues and what an AI engine answers to 3 buyer questions. With no scan ID it shows your newest scan. After a second scan it shows what changed. |
 | `list_issues` | Every issue from a scan, most severe first. Fix steps for fixes #1 to #3 on the free account, all fixes on paid plans. |
 | `list_scans` | Your recent scans. |
 | `list_sites` | Your sites with the latest score, and what your account has left this month. |
 | `get_site_profile` | What the product on a site is, its brand terms and competitors, and the facts that you gave about the business (prices, places, guarantees). |
 | `get_win_brief` | One buyer question that AI answers without your site: who AI names there, which pages it reads, and the page that can win the question. The free account gets the short version from the 3 AI answers of its scan. A paid plan gets all the facts for the page. |
+| `get_today` | The free account gets the week of a site from its scans: the score, what changed since the scan before, and the next fix. A paid plan gets the changes since yesterday. |
 | `get_plan_pass_quote` | Prices of prepaid plan passes. Takes no payment. |
 
 ### Paid plans
@@ -49,7 +50,7 @@ These work without a sign-in at `https://mcp.whywontai.com/`, the same server.
 | Area | Tools |
 |---|---|
 | Page of the week | `get_weekly_pages`: one finished page a week for a buyer question that AI answers without your site. `confirm_action` approves it, and `get_page_draft` gives the steps to add it to your project. To change a part of it, `propose_page_draft` takes only the changes. For earlier pages it shows the AI answers before and since. |
-| Today and sites | `get_today`, `get_portfolio`, `get_action_plan`, `get_site_report` |
+| Today and sites | `get_today` (daily view), `get_portfolio`, `get_action_plan`, `get_site_report` |
 | Fixes and content | `get_fix_files`, `list_scan_pages`, `list_page_drafts`, `get_page_draft`, `get_agent_handoff`, `get_autopilot_changes`, `get_autopilot_status`, `check_pages`, `get_page_for_review`, `get_seo_tests` |
 | AI answers | `get_ai_visibility`, `compare_competitor`, `get_ai_search_queries`, `get_citation_gaps`, `get_claim_sources`, `get_chatgpt_insights`, `get_entity_associations`, `get_win_reasons`, `get_topic_fanout`, `get_competitor_tags`, `get_brand_autocomplete`, `extract_buyer_prompts` |
 | Search data | `get_search_performance`, `get_search_daily`, `get_search_alerts`, `get_content_decay`, `get_striking_distance`, `get_google_ai_performance`, `get_bing_ai_citations`, `get_bing_opportunities`, `get_clarity_ai`, `get_buyer_searches`, `get_brand_split`, `get_page_two`, `get_long_questions`, `get_search_opportunities`, `get_index_status`, `get_google_update_impact` |
