@@ -23,7 +23,7 @@ The scan requests each page as Googlebot, Bingbot, GPTBot, ClaudeBot, Perplexity
 
 ## Without an account
 
-Only `check_robots` and `check_agent_listings` work without an account, at `https://mcp.whywontai.com/`. A person can run a free scan at https://whywontai.com/ with no account.
+Only `check_robots`, `compare_crawler_view` and `check_agent_listings` work without an account, at `https://mcp.whywontai.com/`. A person can run a free scan at https://whywontai.com/ with no account.
 
 ## Limits
 

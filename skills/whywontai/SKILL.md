@@ -23,7 +23,7 @@ Why Won't AI (https://whywontai.com) shows what search and AI crawlers receive f
 
 ## Auth
 
-- `check_robots` needs no credential. The limit is 30 calls a day for each IP address.
+- `check_robots`, `compare_crawler_view` and `check_agent_listings` need no credential. The limit is 30 calls a day for each IP address.
 - The other tools need a credential that a person approved. Use one of these:
   1. OAuth: authorization code flow with PKCE (S256) and dynamic client registration. Scope `scans`. Discovery starts at `https://mcp.whywontai.com/.well-known/oauth-protected-resource`.
   2. API key: the person creates a key at https://whywontai.com/dashboard under Agent setup. Send it as `Authorization: Bearer wwai_...`.
@@ -56,7 +56,8 @@ Why Won't AI (https://whywontai.com) shows what search and AI crawlers receive f
 
 1. Call `check_robots` with the site URL.
 2. For each crawler, read whether it is allowed and the robots.txt line that decides it.
-3. Tell the user which crawlers are blocked and which line blocks each one.
+3. Call `compare_crawler_view` with one main page. It shows the text that a browser has and a crawler does not get.
+4. Tell the user which crawlers are blocked, which line blocks each one, and which text is missing.
 
 ## Steps: full scan
 
