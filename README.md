@@ -18,6 +18,8 @@ URL: `https://mcp.whywontai.com/signin` (Streamable HTTP). The app opens a sign-
 
 100 tools in three tiers. A free account gets the scan and its report. Every other tool needs a paid plan (Starter, Pro or Agency). The limits are the ones of your account, the same as on the website. When a number is used, the tool names the plan that has more.
 
+In an app that supports MCP Apps (Claude, ChatGPT, the Antigravity App, Cursor, VS Code), most answers also show as a card in the chat. In an app with no cards, ask for your scan as a file.
+
 ### No account
 
 These work without a sign-in at `https://mcp.whywontai.com/`, the same server.
