@@ -42,9 +42,11 @@ Why Won't AI (https://whywontai.com) shows what search and AI crawlers receive f
 | `scan_site` | Starts a full scan. Returns a scan ID. | Free account |
 | `get_scan` | Status, score, category scores, technical health, Domain Rating, top issues and 3 AI answers. No scan ID: the newest scan. | Free account |
 | `list_issues` | Every issue from a completed scan, most severe first. Fix steps for fixes #1 to #3 on free accounts. | Free account |
-| `list_scans`, `list_sites`, `get_site_profile` | Recent scans, the user's sites, the product profile of a site. | Free account |
+| `list_scans`, `list_sites` | Recent scans, and the user's sites with what the account has left this month. | Free account |
+| `get_site_profile` | The product, the brand terms and the competitors of a site, and the facts that the user gave about the business (`facts_from_the_member`). Read it before you write a page or another text for the site. | Free account |
 | `get_win_brief` | One buyer question that AI answers without the site: who it names, which pages it reads and the page that can win the question. With `question` it works on that one. | Free account (short version), Paid (all the facts) |
 | `get_weekly_pages` | The finished page of this week for a buyer question that AI answers without the site, the facts that only the user knows, and its `action_id`. For earlier pages: the AI answers before and since. | Paid |
+| `save_site_profile` | Saves the product, the audience, the competitors, and facts about the business in `facts`. `forget_facts` removes a wrong one. Call it only after the user agrees or asks. | Paid |
 | `get_site_report`, `get_fix_files`, `get_action_plan` | The full report, fix files and the ranked task list. | Paid |
 | `get_ai_visibility`, `compare_competitor`, `get_citation_gaps`, `get_ai_search_queries` | What AI answers say about the site and the competition. | Paid |
 | `get_search_performance`, `get_google_ai_performance`, `get_bing_ai_citations` | Search Console, Bing and GA4 numbers, and AI Overviews and Copilot data. | Paid |
@@ -72,11 +74,12 @@ The scan requests each page as Googlebot, Bingbot, GPTBot, ClaudeBot, Perplexity
 
 ## Steps: get the site named by AI
 
-1. On a paid plan, call `get_weekly_pages` first. When a page waits, show the question, the numbers and the page. Ask the user for each open fact. With their answers, send the corrected page with `propose_page_draft` and its `win_page_id`. When they say yes, call `confirm_action`, then `get_page_draft` to add the page to their project.
+1. On a paid plan, call `get_weekly_pages` first. When a page waits, show the question, the numbers and the page. Ask the user for each open fact. With their answers, or when they want another change, call `propose_page_draft` with its `win_page_id` and only the `changes` (the words that are on the page now, and the words that take their place). Do not send the full page again. When they say yes, call `confirm_action`, then `get_page_draft` to add the page to their project.
 2. Call `get_win_brief` with the domain. Tell the user the question, how many AI answers name the site, who AI names there, and why.
-3. On a paid plan, write or improve the page that the brief names. Follow its page rules. Use only facts from the brief or from the user. Mark a fact that only the user knows as `[confirm: ...]`.
+3. On a paid plan, call `get_site_profile`, then write or improve the page that the brief names. Follow its page rules. Use only facts from the brief, from the profile or from the user. Do not ask again for a fact that is in the profile. Mark a fact that only the user knows as `[confirm: ...]`.
 4. Show the page. After the user says yes, save it with `propose_page_draft` and `confirm_action`, or add it to their project.
-5. Call `get_win_brief` for the same question again after 2 to 4 weeks. It shows how many answers name the site then.
+5. When the user gave a lasting fact about the business (a price, a place, a guarantee), offer to save it with `save_site_profile` in `facts`. Save it only after a yes. Then every AI app and the next page have it.
+6. Call `get_win_brief` for the same question again after 2 to 4 weeks. It shows how many answers name the site then.
 
 ## Without MCP
 
