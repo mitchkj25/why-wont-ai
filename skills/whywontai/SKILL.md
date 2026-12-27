@@ -50,6 +50,9 @@ Why Won't AI (https://whywontai.com) shows what search and AI crawlers receive f
 | `get_site_report`, `get_fix_files`, `get_action_plan` | The full report, fix files and the ranked task list. | Paid |
 | `get_ai_visibility`, `compare_competitor`, `get_citation_gaps`, `get_ai_search_queries` | What AI answers say about the site and the competition. | Paid |
 | `get_search_performance`, `get_google_ai_performance`, `get_bing_ai_citations` | Search Console, Bing and GA4 numbers, and AI Overviews and Copilot data. | Paid |
+| `query_search_data` | Any other question about Search Console: clicks by folder, country, device or month, one page or one query, any two periods, also past 16 months. | Paid |
+| `propose_seo_test`, `get_seo_tests` | Test if a page change helped: Google clicks and AI answers before and after. | Paid |
+| `get_client_report`, `propose_report_schedule` | The client report, and the same report by email each week or month. | Pro, Agency |
 | `get_bing_opportunities`, `get_clarity_ai`, `get_entity_associations` | AI answers that cite other sites and not this one, AI referral sessions from Microsoft Clarity, and what AI ties to each brand. | Paid |
 | `get_facebook_answers` | Facebook Answers pages that Google shows for the site's topics, with a brief for one public post per topic. | Paid |
 | All other tools | Keywords, links, Reddit, YouTube, local SEO, crawler logs, drafts, leads, contacts, campaigns, topic fan-out, and the `propose_` tools that prepare a change. The full list is in the MCP server's tools/list. | Paid |
