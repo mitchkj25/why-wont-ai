@@ -16,7 +16,7 @@ A free scan requests up to 10 of your pages as GPTBot, ClaudeBot, PerplexityBot 
 
 URL: `https://mcp.whywontai.com/signin` (Streamable HTTP). The app opens a sign-in page, and a free account works. You need no API key. Reference: https://whywontai.com/mcp-server
 
-100 tools in three tiers. A free account gets the scan and its report. Every other tool needs a paid plan (Starter, Pro or Agency). The limits are the ones of your account, the same as on the website. When a number is used, the tool names the plan that has more.
+104 tools in three tiers. A free account gets the scan and its report. Every other tool needs a paid plan (Starter, Pro or Agency). The limits are the ones of your account, the same as on the website. When a number is used, the tool names the plan that has more.
 
 In an app that supports MCP Apps (Claude, ChatGPT, the Antigravity App, Cursor, VS Code), most answers also show as a card in the chat. In an app with no cards, ask for your scan as a file.
 
@@ -50,10 +50,10 @@ These work without a sign-in at `https://mcp.whywontai.com/`, the same server.
 | Area | Tools |
 |---|---|
 | Page of the week | `get_weekly_pages`: one finished page a week for a buyer question that AI answers without your site. `confirm_action` approves it, and `get_page_draft` gives the steps to add it to your project. To change a part of it, `propose_page_draft` takes only the changes. For earlier pages it shows the AI answers before and since. |
-| Today and sites | `get_today` (daily view), `get_portfolio`, `get_action_plan`, `get_site_report` |
-| Fixes and content | `get_fix_files`, `list_scan_pages`, `list_page_drafts`, `get_page_draft`, `get_agent_handoff`, `get_autopilot_changes`, `get_autopilot_status`, `check_pages`, `get_page_for_review`, `get_seo_tests` |
+| Today and sites | `get_today` (daily view), `get_portfolio`, `get_action_plan`, `get_site_report`, `get_client_report`, `propose_report_schedule` (Pro and Agency) |
+| Fixes and content | `get_fix_files`, `list_scan_pages`, `list_page_drafts`, `get_page_draft`, `get_agent_handoff`, `get_autopilot_changes`, `get_autopilot_status`, `check_pages`, `get_page_for_review`, `get_seo_tests`, `propose_seo_test` |
 | AI answers | `get_ai_visibility`, `compare_competitor`, `get_ai_search_queries`, `get_citation_gaps`, `get_claim_sources`, `get_chatgpt_insights`, `get_entity_associations`, `get_win_reasons`, `get_topic_fanout`, `get_competitor_tags`, `get_brand_autocomplete`, `extract_buyer_prompts` |
-| Search data | `get_search_performance`, `get_search_daily`, `get_search_alerts`, `get_content_decay`, `get_striking_distance`, `get_google_ai_performance`, `get_bing_ai_citations`, `get_bing_opportunities`, `get_clarity_ai`, `get_buyer_searches`, `get_brand_split`, `get_page_two`, `get_long_questions`, `get_search_opportunities`, `get_index_status`, `get_google_update_impact` |
+| Search data | `query_search_data` (any question: group, compare and filter, also past 16 months), `get_search_performance`, `get_search_daily`, `get_search_alerts`, `get_content_decay`, `get_striking_distance`, `get_google_ai_performance`, `get_bing_ai_citations`, `get_bing_opportunities`, `get_clarity_ai`, `get_buyer_searches`, `get_brand_split`, `get_page_two`, `get_long_questions`, `get_search_opportunities`, `get_index_status`, `get_google_update_impact` |
 | Keywords and links | `keyword_gap`, `get_keyword_ideas`, `keyword_pattern`, `get_internal_links`, `get_lost_links`, `get_competitor_backlinks` |
 | Community and video | `get_reddit_threads`, `find_reddit_threads`, `get_facebook_answers`, `get_youtube_videos` |
 | Crawlers and agents | `get_cloudflare_bot_hits`, `analyze_crawler_log`, `get_agent_search`, `get_docs_for_agents` |
