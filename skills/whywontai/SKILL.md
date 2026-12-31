@@ -80,7 +80,7 @@ The scan requests each page as Googlebot, Bingbot, GPTBot, ClaudeBot, Perplexity
 1. On a paid plan, call `get_weekly_pages` first. When a page waits, show the question, the numbers and the page. Ask the user for each open fact. With their answers, or when they want another change, call `propose_page_draft` with its `win_page_id` and only the `changes` (the words that are on the page now, and the words that take their place). Do not send the full page again. When they say yes, call `confirm_action`, then `get_page_draft` to add the page to their project.
 2. Call `get_win_brief` with the domain. Tell the user the question, how many AI answers name the site, who AI names there, and why.
 3. On a paid plan, call `get_site_profile`, then write or improve the page that the brief names. Follow its page rules. Use only facts from the brief, from the profile or from the user. Do not ask again for a fact that is in the profile. Mark a fact that only the user knows as `[confirm: ...]`.
-4. Show the page. After the user says yes, save it with `propose_page_draft` and `confirm_action`, or add it to their project.
+4. Show the page. After the user says yes, save it with `propose_page_draft` and `confirm_action`, or add it to their project. When the page is already live in WordPress or Shopify, use `propose_page_update`: it returns each change with the text before and after. Show them all, and call `confirm_action` only after a yes.
 5. When the user gave a lasting fact about the business (a price, a place, a guarantee), offer to save it with `save_site_profile` in `facts`. Save it only after a yes. Then every AI app and the next page have it.
 6. Call `get_win_brief` for the same question again after 2 to 4 weeks. It shows how many answers name the site then.
 
