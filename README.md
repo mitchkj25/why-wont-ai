@@ -16,7 +16,7 @@ A free scan requests up to 10 of your pages as GPTBot, ClaudeBot, PerplexityBot 
 
 URL: `https://mcp.whywontai.com/signin` (Streamable HTTP). The app opens a sign-in page, and a free account works. You need no API key. Reference: https://whywontai.com/mcp-server
 
-104 tools in three tiers. A free account gets the scan and its report. Every other tool needs a paid plan (Starter, Pro or Agency). The limits are the ones of your account, the same as on the website. When a number is used, the tool names the plan that has more.
+105 tools in three tiers. A free account gets the scan and its report. Every other tool needs a paid plan (Starter, Pro or Agency). The limits are the ones of your account, the same as on the website. When a number is used, the tool names the plan that has more.
 
 In an app that supports MCP Apps (Claude, ChatGPT, the Antigravity App, Cursor, VS Code), most answers also show as a card in the chat. In an app with no cards, ask for your scan as a file.
 
@@ -60,7 +60,7 @@ These work without a sign-in at `https://mcp.whywontai.com/`, the same server.
 | Local SEO | `run_local_check`, `get_local_grid`, `run_local_grid`, `local_scorecard`, `draft_profile_post`, `log_profile_change` |
 | Profiles and listings | `save_site_profile` (it also saves or removes a fact about the business, after you say yes), `get_profile_consistency`, `get_directory_listings`, `save_citation_status` |
 | Leads and outreach | `get_saved_leads`, `save_lead_answers`, `get_contacts`, `get_campaigns`, `get_outreach_today`, `get_buying_signals`, `run_buying_signals` |
-| Changes, after you say yes | `propose_fix_pr`, `propose_page_draft`, `propose_redirects`, `propose_prompt_check`, `propose_prompt_import`, `propose_competitor`, `propose_topic_fanout`, `propose_lead_search`, `propose_campaign`, `propose_contact_change`, `propose_ai_column`, `confirm_action` |
+| Changes, after you say yes | `propose_fix_pr`, `propose_page_draft`, `propose_page_update` (new text for a page that is live in WordPress or Shopify, with the text before and after, and undo), `propose_redirects`, `propose_prompt_check`, `propose_prompt_import`, `propose_competitor`, `propose_topic_fanout`, `propose_lead_search`, `propose_campaign`, `propose_contact_change`, `propose_ai_column`, `confirm_action` |
 
 Tools that take a site use its domain, for example `example.com`.
 
